@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Gem 2048 — Jewel Merge | Pipy Games</title>
+  <meta name="description" content="The classic 2048 with a jewel-box makeover. Swipe, merge equal gems and forge the legendary 2048 Diamond. Free in your browser.">
+  <meta name="keywords" content="2048, gem 2048, 2048 game, merge game, jewel puzzle, number puzzle, sliding puzzle, brain game, free browser game, Pipy Games">
+  <meta name="author" content="Pipy Games">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://pipygames.com/games/gem-2048/">
+  <meta name="theme-color" content="#170d29">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pipy Games">
+  <meta property="og:title" content="Gem 2048 — Jewel Merge">
+  <meta property="og:description" content="Swipe to fuse gems and forge the legendary 2048 Diamond. The classic puzzle in a jewel-box makeover. Free in your browser.">
+  <meta property="og:url" content="https://pipygames.com/games/gem-2048/">
+  <meta property="og:image" content="https://pipygames.com/games/gem-2048/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gem 2048 jewel board">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@pipygames">
+  <meta name="twitter:creator" content="@pipygames">
+  <meta name="twitter:title" content="Gem 2048 — Jewel Merge">
+  <meta name="twitter:description" content="Swipe to fuse gems and forge the 2048 Diamond. A free puzzle game by Pipy Games.">
+  <meta name="twitter:image" content="https://pipygames.com/games/gem-2048/assets/images/og.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Gem 2048 — Jewel Merge",
+      "url": "https://pipygames.com/games/gem-2048/",
+      "image": "https://pipygames.com/games/gem-2048/assets/images/og.jpg",
+      "description": "The classic 2048 with a jewel-box makeover. Swipe, merge equal gems and forge the legendary 2048 Diamond.",
+      "genre": ["Puzzle", "Casual", "Brain"],
+      "gamePlatform": ["Web browser", "Mobile web"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "zh-CN"],
+      "isAccessibleForFree": true,
+      "author": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" },
+      "publisher": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Opening jewel box ------------------------------------------------->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader-art" aria-hidden="true">
+        <span class="loader-orbit loader-orbit--a"></span>
+        <span class="loader-orbit loader-orbit--b"></span>
+        <svg class="loader-gem" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="gemFace" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eafcff"></stop>
+              <stop offset=".45" stop-color="#7fd8f0"></stop>
+              <stop offset="1" stop-color="#3a72c9"></stop>
+            </linearGradient>
+            <linearGradient id="gemTable" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"></stop>
+              <stop offset="1" stop-color="#bfe9f7"></stop>
+            </linearGradient>
+          </defs>
+          <polygon points="60,8 96,34 82,96 38,96 24,34" fill="url(#gemFace)" class="gem-body"></polygon>
+          <polygon points="60,8 82,44 60,60 38,44" fill="url(#gemTable)" class="gem-table" opacity=".92"></polygon>
+          <polyline points="24,34 38,44 60,60 82,44 96,34" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.6"></polyline>
+          <polyline points="38,44 38,96 M82,44 82,96 M60,60 60,96" fill="none" stroke="#0c2a52" stroke-opacity=".35" stroke-width="1.4"></polyline>
+          <polygon points="60,8 96,34 82,96 38,96 24,34" fill="none" stroke="#eafcff" stroke-opacity=".8" stroke-width="2"></polygon>
+        </svg>
+        <span class="loader-spark loader-spark--a" aria-hidden="true"></span>
+        <span class="loader-spark loader-spark--b" aria-hidden="true"></span>
+        <span class="loader-spark loader-spark--c" aria-hidden="true"></span>
+      </div>
+      <div class="loader-inner">
+        <p class="loader-brand">PIPY GAMES</p>
+        <h1 class="loader-name">GEM <span>2048</span></h1>
+        <div class="loader-track" aria-hidden="true"><i id="loaderFill"></i></div>
+        <p class="loader-status" id="loaderStatus"></p>
+        <p class="loader-tip" id="loaderTip"></p>
+        <button type="button" class="loader-skip" id="loaderSkip"></button>
+        <p class="loader-pct" id="loaderPct">0%</p>
+      </div>
+    </div>
+
+    <!-- Domain notice ----------------------------------------------------->
+    <section class="domain" id="domainScreen" hidden>
+      <div class="domain-art" aria-hidden="true"></div>
+      <div class="domain-card">
+        <span class="domain-seal" aria-hidden="true"></span>
+        <p class="eyebrow">PIPY GAMES</p>
+        <h1 id="domainTitle"></h1>
+        <p id="domainBody"></p>
+        <p class="domain-count" id="domainCount"></p>
+        <a class="btn btn--hero" href="https://pipygames.com" rel="noopener" id="domainEnter"></a>
+      </div>
+    </section>
+
+    <!-- Shell ------------------------------------------------------------->
+    <div class="shell" id="shell" hidden>
+      <header class="topbar">
+        <button type="button" class="icon-btn topbar-back" id="btnBack" aria-label="Back" hidden></button>
+        <div class="topbar-brand">
+          <span class="topbar-mark" aria-hidden="true"></span>
+          <span class="topbar-title" id="topTitle">GEM 2048</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btnMusic" aria-label="Toggle music"></button>
+          <button type="button" class="icon-btn" id="btnSound" aria-label="Toggle sound"></button>
+          <button type="button" class="icon-btn" id="btnShareTop" aria-label="Share"></button>
+          <button type="button" class="icon-btn" id="btnSettings" aria-label="Settings"></button>
+        </div>
+      </header>
+
+      <!-- Menu ----------------------------------------------------------->
+      <main class="screen" id="screenMenu"></main>
+
+      <!-- Game ----------------------------------------------------------->
+      <main class="screen" id="screenGame" hidden>
+        <div class="screen-art screen-art--game" id="gameArt" aria-hidden="true"></div>
+        <div class="screen-wash screen-wash--game" aria-hidden="true"></div>
+        <div class="game">
+          <div class="game-hud">
+            <div class="hud-box hud-box--score">
+              <span class="hud-label" id="hudScoreLabel"></span>
+              <strong class="score-container" id="hudScore">0</strong>
+            </div>
+            <div class="hud-box hud-box--best">
+              <span class="hud-label" id="hudBestLabel"></span>
+              <strong class="best-container" id="hudBest">0</strong>
+            </div>
+            <div class="hud-box hud-box--goal">
+              <span class="hud-label" id="hudGoalLabel"></span>
+              <strong class="goal-container" id="goalValue"></strong>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm restart-button hud-new" id="btnNew"></button>
+          </div>
+
+          <div class="board-host game-container" id="boardHost">
+            <div class="board-frame" aria-hidden="true"></div>
+            <div class="grid-bg" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="tile-container"></div>
+            <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+            <div class="game-message" id="gameMessage" hidden></div>
+          </div>
+
+          <p class="game-foot" id="gameFoot"></p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Tutorial ---------------------------------------------------------->
+    <div class="tutorial" id="tutorial" hidden></div>
+
+    <!-- Share ------------------------------------------------------------->
+    <section class="share-panel" id="sharePanel" hidden></section>
+
+    <!-- Modal + toast ----------------------------------------------------->
+    <div class="modal-host" id="modalHost" hidden>
+      <div class="modal-scrim" id="modalScrim"></div>
+      <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+    </div>
+    <div class="toasts" id="toastRegion" aria-live="polite"></div>
+
+    <noscript><div class="noscript">Gem 2048 needs JavaScript enabled to shine.</div></noscript>
+  </div>
+
+  <!-- Shared Pipy platform SDK (analytics/ads bridge). Local dev & offline
+       play degrade gracefully when it cannot be reached. Source copy of the
+       SDK lives in the workspace sdk/dist/pipysdk.js. -->
+  <script src="https://pipygames.com/sdk/pipysdk.min.js" defer></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+Gem 2048 — Game Info (English)
+=================================
+
+Title:
+Gem 2048 — Jewel Merge
+
+Category:
+Casual (Puzzle · Number Puzzle · Merge Game · Sliding Tile · 2D · Single-player · Browser · Free)
+
+TAGS:
+Casual, Puzzle, Number Puzzle, Merge Game, Sliding Tile, Brain Game, 2D, Single-player, High Score, Browser Game, HTML5, Free-to-Play, No Download, Desktop and Mobile, Keyboard Controls, Touch Controls
+
+Short Description:
+Gem 2048 is the legendary 2048 puzzle, reborn in a jewel box. Swipe with arrow keys, WASD or a finger — every gem slides as far as it can, and equal gems fuse into richer stones. Climb from ivory opal (2) up through citrine, emerald, aquamarine, amethyst, ruby, sapphire, topaz and gilt gold, all the way to the legendary 2048 Diamond. Reach the Diamond to win, then keep going for a higher score. Free in your browser, no download.
+
+How to Play:
+The rules are the classic 2048 rule set, untouched: a 4×4 board, a 90/10 spawn of 2s and 4s, one merge per tile per move, and every tile sliding as far as it can before hitting a wall, another tile or an identical twin. That's the whole rule set. The numbers are just renamed as gemstones, but the feel — the slide, the merge, the board filling up — is the game you already know.
+
+On every move, all tiles slide in one direction. When two identical gems meet during the slide, they fuse into the next tier and stay fused for that move. The tiers form a real ladder: ivory opal is 2, amber citrine is 4, emerald is 8, aquamarine is 16, amethyst is 32, ruby is 64, sapphire is 128, topaz is 256, emerald again is 512, gilt gold is 1024, and the legendary 2048 Diamond is the win tile. Hit the Diamond and the run is officially won — but the board keeps going if you want a higher score.
+
+Each fusion is dressed as a gem moment. A ring shock ripples out from the merge, gem-shard particles burst in the hue of the new stone, and a rising bell chime stacks as the tier climbs. Milestone halls mark the climb — Jade Gate, Emerald Hall, the Diamond Forge — so the run feels like moving through rooms rather than just filling a grid.
+
+The board is where the strategy lives. Every move that slides a tile also drops a new gem into a random empty cell (90% chance of a 2, 10% chance of a 4). The run ends when no move slides anything and the board is full. Like every 2048, the winning habit is keeping your highest gem pinned against one edge, never randomly moving tiles away from it, and letting the rest of the board feed toward it. Short runs or long sessions both work — your board and best score save automatically.
+
+Controls keep it brain-only. On desktop, arrow keys, WASD or Vim keys (HJKL) slide the board; on mobile, swipe in any direction. A three-step animated tutorial draws the first time you play. The menu sits on deep plum velvet with gold filigree; in play the board rests on a dark obsidian table. Audio is original — soft swipes, bell-stack merges, a music-box melody over warm pads, nothing sampled. Free, no install, play a hand during a break.
